@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nawab Grand – Hotel Booking</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f5f3;--pn:#fff;--ln:#d6dfda;--tx:#12302f;--mu:#5a716f;--pine:#0f3d3e;--br:#c8963e;--er:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1b;--pn:#142726;--ln:#26403f;--tx:#e9f1ee;--mu:#93aaa6;--er:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b1b;--pn:#142726;--ln:#26403f;--tx:#e9f1ee;--mu:#93aaa6;--er:#ff8a80;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f2f5f3;--pn:#fff;--ln:#d6dfda;--tx:#12302f;--mu:#5a716f;--er:#b3261e;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:1050px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0}
+.lg{font-family:Marcellus,Georgia,serif;font-size:1.5rem;margin-right:auto}
+.lg small{display:block;font:500 .72rem Karla,sans-serif;color:var(--mu)}
+.ib{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:20px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;color:var(--mu);white-space:nowrap}
+.tabs button[aria-current=page]{color:var(--tx);border-color:var(--br);font-weight:700}
+.hero{position:relative;border-radius:18px;overflow:hidden}
+.hero svg{display:block;width:100%;height:340px}
+.hero .t{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;background:linear-gradient(transparent,#000b);color:#fff}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05}
+.hero p{margin:6px 0 0;opacity:.9}
+.sr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:-24px 14px 26px;position:relative}
+label{font-size:.8rem;color:var(--mu);display:block}
+input,select{width:100%;background:var(--bg);border:1px solid var(--ln);color:var(--tx);border-radius:9px;padding:9px 10px;font:inherit;margin-top:3px}
+.cta{background:var(--br);color:#1b1200;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.cta:disabled{opacity:.6}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:34px}
+.g4 figure{margin:0}
+.g4 svg,.rc svg{display:block;width:100%;border-radius:12px}
+.g4 figcaption{color:var(--mu);font-size:.9rem;margin-top:6px}
+h2.s{font-size:1.6rem;margin:6px 0 14px}
+.rc{display:grid;grid-template-columns:320px 1fr;gap:20px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:16px}
+.rc h3{font-size:1.5rem}
+.am{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.am span{border:1px solid var(--ln);border-radius:99px;padding:1px 10px;font-size:.82rem;color:var(--mu)}
+.pr{font-size:1.5rem;font-weight:700}
+.mu{color:var(--mu);font-size:.9rem}
+.rf{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+dialog{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:18px;padding:22px;width:min(520px,94vw);max-height:92vh}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:1.5rem;margin-bottom:4px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.f2 .a{grid-column:1/-1}
+.sm{background:var(--bg);border-radius:12px;padding:12px;margin:12px 0}
+.sm div{display:flex;justify-content:space-between}
+.sm .tt{font-weight:700;border-top:1px solid var(--ln);margin-top:6px;padding-top:6px}
+.pm{display:flex;gap:6px;margin:10px 0}
+.pm button{flex:1;background:none;border:1px solid var(--ln);border-radius:9px;padding:8px}
+.pm button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.er{color:var(--er);font-size:.9rem;min-height:1.3em}
+.ok{text-align:center;padding:10px 0}
+.ok b{display:block;font:1.8rem Marcellus,Georgia,serif;color:var(--br);margin:6px 0}
+.bk{display:grid;grid-template-columns:140px 1fr auto;gap:14px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px}
+.bk svg{width:100%;border-radius:8px;display:block}
+.cx{background:none;border:1px solid var(--er);color:var(--er);border-radius:9px;padding:6px 12px}
+.bd{display:inline-block;border-radius:99px;padding:0 10px;font-size:.8rem;background:var(--pine);color:#fff}
+.bd.c{background:var(--er);color:#fff}
+textarea{width:100%;min-height:80px;background:var(--bg);border:1px solid var(--ln);color:var(--tx);border-radius:9px;padding:9px 10px;font:inherit;margin-top:3px;resize:vertical}
+.rs{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:14px}
+.st{color:var(--br);letter-spacing:2px}
+.br{display:grid;grid-template-columns:34px 1fr 28px;gap:8px;align-items:center;margin:3px 0;font-size:.85rem;color:var(--mu)}
+.br i{height:8px;background:var(--ln);border-radius:9px;overflow:hidden}
+.br u{display:block;height:100%;background:var(--br)}
+.rv{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.rv p{margin:6px 0 0}
+.rw{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.stars button{background:none;border:0;font-size:1.8rem;color:var(--ln);padding:0 3px}
+.stars button.on{color:var(--br)}
+@media(max-width:640px){.rs{grid-template-columns:1fr}.rc{grid-template-columns:1fr}.bk{grid-template-columns:90px 1fr}.bk .cx{grid-column:1/-1}.hero svg{height:260px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="lg">Nawab Grand<small>Hotel · Lucknow</small></div><button class="ib" onclick="th()" aria-label="Switch light or dark theme">Theme</button></header>
+<nav class="tabs"><button id="t-home" onclick="go('home')">Home</button><button id="t-rooms" onclick="go('rooms')">Rooms</button><button id="t-reviews" onclick="go('reviews')">Reviews</button><button id="t-mine" onclick="go('mine')">My bookings</button></nav>
+
+<section id="v-home">
+<div class="hero" id="hero"></div>
+<div class="sr">
+<div><label for="ci">Check-in</label><input type="date" id="ci" onchange="dt()"></div>
+<div><label for="co">Check-out</label><input type="date" id="co" onchange="dt()"></div>
+<div><label for="gs">Guests</label><select id="gs" onchange="dt()"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+<div style="display:flex;align-items:end"><button class="cta" style="width:100%" onclick="go('rooms')">Find rooms</button></div>
+</div>
+<h2 class="s">Take a look around</h2>
+<div class="g4" id="gal"></div>
+</section>
+
+<section id="v-rooms" hidden><h2 class="s">Choose your room</h2><p class="mu" id="rin"></p><div id="rl"></div></section>
+<section id="v-reviews" hidden><h2 class="s">Guest reviews</h2><div id="rsum"></div><div class="pm" id="rch" role="group" aria-label="Filter by stars"></div><div id="rlist"></div><h2 class="s" style="margin-top:26px">Write a review</h2><div class="rw"><div class="stars" id="rst"></div><div class="f2"><div><label for="rn">Your name</label><input id="rn" maxlength="30" autocomplete="name"></div><div><label for="rr">Room you stayed in</label><select id="rr"></select></div><div class="a"><label for="rt">Your review</label><textarea id="rt" maxlength="400"></textarea></div></div><div class="er" id="rer"></div><button class="cta" onclick="rpost()">Post review</button></div></section>
+<section id="v-mine" hidden><h2 class="s">My bookings</h2><div id="ml"></div></section>
+</div>
+
+<dialog id="dlg" aria-label="Book a room"><div id="db"></div></dialog>
+
+<script>
+var R=[
+{id:1,n:"Standard Room",p:2499,sz:"220 sq ft",bed:"Queen bed",g:2,am:["Free Wi-Fi","AC","Tea & coffee maker","Garden view"],d:"A quiet, cosy room that suits a short stay or a business trip."},
+{id:2,n:"Deluxe Room",p:3999,sz:"300 sq ft",bed:"King bed",g:3,am:["Free Wi-Fi","AC","Smart TV","Breakfast included"],d:"More space, a sofa corner and a big window with a city glimpse."},
+{id:3,n:"Executive Suite",p:6499,sz:"450 sq ft",bed:"King bed + work desk",g:3,am:["Work desk","Bathtub","Lounge access","Breakfast included"],d:"Separate work area and bathtub, made for longer stays."},
+{id:4,n:"Royal Suite",p:9999,sz:"700 sq ft",bed:"Super king bed",g:4,am:["Living room","Private balcony","Butler service","Airport pickup"],d:"Our signature suite with a living room and a private balcony."}
+];
+var store=null;try{store=window.localStorage}catch(e){}
+function ld(k,d){try{return JSON.parse(store.getItem(k))||d}catch(e){return d}}
+function sv(k,v){try{store.setItem(k,JSON.stringify(v))}catch(e){}}
+var BK=ld("ng_bk",[]),G={ci:"",co:"",g:2},B=null,$=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function inr(n){return"₹"+Math.round(n).toLocaleString("en-IN")}
+function fd(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+(function(){var a=new Date(),b=new Date();a.setDate(a.getDate()+1);b.setDate(b.getDate()+3);G.ci=fd(a);G.co=fd(b)})();
+function nights(){var d=Math.round((new Date(G.co)-new Date(G.ci))/864e5);return d>0?d:0}
+function dtl(s){return new Date(s+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function cost(r,n){var s=r.p*n,t=r.p>7500?.18:.12;return{s:s,t:s*t,r:t*100,tot:s*(1+t)}}
+
+/* picture scenes (drawn with SVG, so they always load) */
+function pic(k){
+ var h='<svg viewBox="0 0 400 250" role="img" aria-label="'+({hotel:"Hotel front",pool:"Pool",lobby:"Lobby",dine:"Restaurant",r1:"Standard Room",r2:"Deluxe Room",r3:"Executive Suite",r4:"Royal Suite"})[k]+'" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">',
+ w=function(x,y,a,b,c,o){return'<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>'},i,j;
+ if(k=="hotel"){
+  h+='<defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a85c"/><stop offset="1" stop-color="#fde6bd"/></linearGradient></defs>'+w(0,0,400,250,"url(#gh)")+'<circle cx="330" cy="70" r="30" fill="#fff4d8"/>'+w(70,50,260,175,"#0f3d3e")+w(55,40,290,14,"#c8963e")+w(150,22,100,22,"#0f3d3e")+'<circle cx="200" cy="33" r="8" fill="#c8963e"/>';
+  for(i=0;i<4;i++)for(j=0;j<6;j++)h+=w(92+j*38,70+i*33,22,22,(i+j)%3?"#ffd98a":"#2a6264");
+  h+=w(180,180,40,45,"#c8963e")+w(0,225,400,25,"#2f5d3a")
+ }
+ if(k=="pool"){
+  h+=w(0,0,400,250,"#bfe3ea")+w(0,50,400,100,"#0f3d3e");
+  for(i=0;i<10;i++)h+=w(14+i*40,64,22,18,"#ffd98a");
+  h+=w(0,150,400,100,"#e8dcc3")+w(40,168,320,66,"#2aa7c9");
+  for(i=0;i<4;i++)h+='<path d="M50 '+(185+i*14)+' q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>';
+  h+=w(46,152,42,8,"#fff")+w(300,152,42,8,"#fff")
+ }
+ if(k=="lobby"){
+  h+=w(0,0,400,250,"#1b4f50")+w(0,175,400,75,"#d9cfb8");
+  for(i=0;i<3;i++)h+=w(40+i*150,0,20,175,"#c8963e");
+  h+='<circle cx="200" cy="40" r="26" fill="#ffd98a" opacity=".9"/><circle cx="200" cy="40" r="40" fill="#ffd98a" opacity=".2"/>'+w(140,140,120,45,"#0f3d3e")+w(135,134,130,8,"#c8963e")+w(90,200,60,14,"#7a5a3a")+w(260,200,60,14,"#7a5a3a")
+ }
+ if(k=="dine"){
+  h+=w(0,0,400,250,"#2a1d14")+w(0,190,400,60,"#4a3322");
+  for(i=0;i<3;i++){h+='<circle cx="'+(80+i*120)+'" cy="60" r="12" fill="#ffd98a"/><line x1="'+(80+i*120)+'" y1="0" x2="'+(80+i*120)+'" y2="48" stroke="#c8963e"/><ellipse cx="'+(80+i*120)+'" cy="170" rx="42" ry="10" fill="#f3e9d8"/>'+w(77+i*120,170,6,50,"#f3e9d8")+'<circle cx="'+(80+i*120)+'" cy="160" r="4" fill="#ffb347"/>'}
+ }
+ if(k[0]=="r"){
+  var n=+k[1],wall=["#d9c9a8","#cfd9d4","#3a5a5c","#4a1f2b"][n-1],bl=["#6aa5a8","#c8963e","#1b4f50","#c8963e"][n-1];
+  h+=w(0,0,400,250,wall)+w(0,190,400,60,"#8a6b4a")+w(250,34,120,96,"#fff",.9)+w(256,40,108,84,n==3?"#27415f":"#9fd3ea");
+  if(n==3)for(i=0;i<8;i++)h+=w(258+i*13,100-(i*17)%40,9,40,"#0d1c2c");
+  h+=w(310,34,3,96,"#fff")+w(250,80,120,3,"#fff");
+  h+=w(60,95,160,55,"#5a3b25")+w(48,140,184,52,"#f7f3ea")+w(48,162,184,30,bl)+w(62,128,50,18,"#fff")+w(130,128,50,18,"#fff");
+  if(n>=2)h+=w(262,160,110,36,"#3d6b6c")+w(262,148,110,14,"#4f8586");
+  if(n==3)h+=w(250,152,120,8,"#7a5a3a")+w(262,160,6,35,"#7a5a3a")+w(358,160,6,35,"#7a5a3a");
+  if(n==4)h+='<circle cx="150" cy="30" r="18" fill="#ffd98a"/><line x1="150" y1="0" x2="150" y2="14" stroke="#c8963e"/>'+w(30,205,250,16,"#c8963e",.8)+w(20,100,14,92,"#c8963e")
+ }
+ return h+'</svg>'
+}
+
+function th(){var r=document.documentElement,d=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark";r.dataset.theme=d?"light":"dark"}
+function go(v){
+ ["home","rooms","reviews","mine"].forEach(function(x){$("v-"+x).hidden=x!=v;var b=$("t-"+x);if(x==v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(v=="rooms")rooms();if(v=="reviews")reviews();if(v=="mine")mine();window.scrollTo(0,0)
+}
+function dt(){G.ci=$("ci").value;G.co=$("co").value;G.g=+$("gs").value}
+function rooms(){
+ var n=nights();
+ $("rin").textContent=n?dtl(G.ci)+" to "+dtl(G.co)+" · "+n+(n>1?" nights":" night")+" · "+G.g+(G.g>1?" guests":" guest"):"Pick valid dates on the Home tab (check-out must be after check-in).";
+ $("rl").innerHTML=R.map(function(r){var c=cost(r,n||1),ok=G.g<=r.g&&n>0;
+  return'<article class="rc">'+pic("r"+r.id)+'<div><h3>'+r.n+'</h3><div class="mu">'+r.sz+' · '+r.bed+' · up to '+r.g+' guests</div><p>'+r.d+'</p><div class="am">'+r.am.map(function(a){return'<span>'+a+'</span>'}).join("")+'</div><div class="rf"><div><span class="pr">'+inr(r.p)+'</span> <span class="mu">/ night + tax</span>'+(n>1?'<div class="mu">'+n+' nights: '+inr(c.tot)+' with tax</div>':'')+'</div><button class="cta" '+(ok?'':'disabled ')+'onclick="bk('+r.id+')">'+(ok?'Book now':(n?'Too many guests':'Check dates'))+'</button></div></div></article>'}).join("")
+}
+function bk(id){B={r:R.filter(function(x){return x.id==id})[0],st:1,m:"upi"};draw()}
+function draw(){
+ var r=B.r,n=nights(),c=cost(r,n),h="";
+ if(B.st==1){
+  h='<h2>Your details</h2><div class="mu">'+r.n+' · '+dtl(G.ci)+' to '+dtl(G.co)+' · '+n+(n>1?' nights':' night')+'</div><div class="f2"><div class="a"><label for="fn">Full name</label><input id="fn" autocomplete="name" value="'+esc(B.fn||"")+'"></div><div><label for="fp">Mobile number</label><input id="fp" inputmode="numeric" maxlength="10" autocomplete="tel" value="'+esc(B.fp||"")+'"></div><div><label for="fe">Email</label><input id="fe" type="email" autocomplete="email" value="'+esc(B.fe||"")+'"></div></div><div class="er" id="er"></div><div class="sm"><div><span>'+inr(r.p)+' × '+n+' nights</span><span>'+inr(c.s)+'</span></div><div><span>GST '+c.r+'%</span><span>'+inr(c.t)+'</span></div><div class="tt"><span>Total</span><span>'+inr(c.tot)+'</span></div></div><div class="f2"><button class="ib" onclick="$(\'dlg\').close()">Cancel</button><button class="cta" onclick="s1()">Continue to payment</button></div>'
+ }
+ if(B.st==2){
+  h='<h2>Payment</h2><div class="sm"><div><b>'+r.n+'</b><span>'+inr(r.p)+' / night</span></div><div><span class="mu">'+dtl(G.ci)+' to '+dtl(G.co)+'</span><span class="mu">'+n+(n>1?' nights':' night')+'</span></div><div><span>Room price ('+n+' × '+inr(r.p)+')</span><span>'+inr(c.s)+'</span></div><div><span>GST '+c.r+'%</span><span>'+inr(c.t)+'</span></div><div class="tt"><span>Total to pay</span><span>'+inr(c.tot)+'</span></div></div><div class="pm" role="group" aria-label="Payment method">'+[["upi","UPI"],["card","Card"],["hotel","Pay at hotel"]].map(function(m){return'<button aria-pressed="'+(B.m==m[0])+'" onclick="B.m=\''+m[0]+'\';draw()">'+m[1]+'</button>'}).join("")+'</div>';
+  if(B.m=="upi")h+='<label for="up">UPI ID</label><input id="up" placeholder="name@bank" autocomplete="off">';
+  if(B.m=="card")h+='<div class="f2"><div class="a"><label for="cn">Card number</label><input id="cn" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,\'\').replace(/(.{4})/g,\'$1 \').trim()"></div><div><label for="ce">Expiry (MM/YY)</label><input id="ce" maxlength="5" placeholder="08/29" autocomplete="off"></div><div><label for="cv">CVV</label><input id="cv" type="password" inputmode="numeric" maxlength="3" autocomplete="off"></div></div>';
+  if(B.m=="hotel")h+='<p class="mu">Your room is held for you. Pay '+inr(c.tot)+' at the front desk when you check in.</p>';
+  h+='<div class="er" id="er"></div><p class="mu">Demo payment: no real money moves and card details are never saved. Don’t enter real card details.</p><div class="f2"><button class="ib" onclick="B.st=1;draw()">Back</button><button class="cta" id="pay" onclick="s2()">'+(B.m=="hotel"?"Confirm booking":"Pay "+inr(c.tot))+'</button></div>'
+ }
+ if(B.st==3)h='<div class="ok"><div style="font-size:2.4rem" aria-hidden="true">✅</div><h2>Booking confirmed</h2><b>'+B.id+'</b><p class="mu">'+r.n+' · '+dtl(G.ci)+' to '+dtl(G.co)+'<br>Confirmation for '+esc(B.fn)+' ('+B.pd+')</p><button class="cta" onclick="$(\'dlg\').close();go(\'mine\')">View my bookings</button></div>';
+ $("db").innerHTML=h;if(!$("dlg").open)$("dlg").showModal()
+}
+function s1(){
+ var fn=$("fn").value.trim(),fp=$("fp").value.trim(),fe=$("fe").value.trim();B.fn=fn;B.fp=fp;B.fe=fe;
+ if(fn.length<2)return $("er").textContent="Enter your full name.";
+ if(!/^[6-9]\d{9}$/.test(fp))return $("er").textContent="Enter a valid 10-digit mobile number.";
+ if(fe.indexOf("@")<1)return $("er").textContent="Enter a valid email.";
+ B.st=2;draw()
+}
+function s2(){
+ var e=$("er"),m=B.m;
+ if(m=="upi"&&!/^[\w.\-]{2,}@[a-z]{2,}$/i.test($("up").value.trim()))return e.textContent="Enter a valid UPI ID like name@bank.";
+ if(m=="card"){
+  if($("cn").value.replace(/\s/g,"").length!=16)return e.textContent="Card number must be 16 digits.";
+  var x=$("ce").value.match(/^(0[1-9]|1[0-2])\/(\d\d)$/);if(!x)return e.textContent="Enter expiry as MM/YY.";
+  if(new Date(2000+ +x[2],+x[1],1)<new Date())return e.textContent="This card has expired.";
+  if(!/^\d{3}$/.test($("cv").value))return e.textContent="CVV must be 3 digits."
+ }
+ var b=$("pay");b.disabled=true;b.textContent="Processing…";
+ setTimeout(function(){
+  var c=cost(B.r,nights());B.id="NG"+Math.random().toString(36).slice(2,8).toUpperCase();B.pd=m=="upi"?"UPI":m=="card"?"Card":"Pay at hotel";
+  BK.unshift({id:B.id,rid:B.r.id,rn:B.r.n,ci:G.ci,co:G.co,g:G.g,n:nights(),tot:c.tot,nm:B.fn,pd:B.pd,st:"Confirmed"});sv("ng_bk",BK);B.st=3;draw()
+ },1300)
+}
+function mine(){
+ $("ml").innerHTML=BK.length?BK.map(function(b,i){return'<div class="bk">'+pic("r"+b.rid)+'<div><b>'+esc(b.rn)+'</b> <span class="bd'+(b.st=="Cancelled"?' c':'')+'">'+b.st+'</span><div class="mu">'+b.id+' · '+dtl(b.ci)+' to '+dtl(b.co)+' · '+b.n+(b.n>1?" nights":" night")+'</div><div class="mu">'+esc(b.nm)+' · '+b.g+' guests · '+inr(b.tot)+' · '+b.pd+'</div></div>'+(b.st=="Confirmed"?'<button class="cx" onclick="cxl('+i+')">Cancel</button>':'')+'</div>'}).join(""):'<p class="mu">No bookings yet. <button class="ib" onclick="go(\'rooms\')">Browse rooms</button></p>'
+}
+function cxl(i){if(confirm("Cancel booking "+BK[i].id+"?")){BK[i].st="Cancelled";sv("ng_bk",BK);mine()}}
+var RV=[
+["Aarav Mehta",5,"Royal Suite","Nov 2026","Royal Suite ka balcony view subah chai ke saath kamaal tha. Butler service ekdum smooth thi."],
+["Sneha Kapoor",5,"Deluxe Room","Nov 2026","Room bahut saaf aur bed bahut aaramdayak. Breakfast mein Awadhi items mast the, paise vasool."],
+["Rohan Das",5,"Executive Suite","Oct 2026","Work desk aur fast Wi-Fi ki wajah se meetings aaram se ho gayi. Bathtub ka alag hi maza tha."],
+["Priya Nair",5,"Royal Suite","Oct 2026","Anniversary ke liye book kiya tha. Staff ne room decorate kiya, bilkul unexpected tha."],
+["Karan Verma",5,"Standard Room","Sep 2026","Is price par itna achha room kam milta hai. Check-in 5 minute mein ho gaya."],
+["Tanya Bose",5,"Deluxe Room","Sep 2026","Family ke saath ruke, bachchon ko pool bahut pasand aaya. Staff bahut helpful tha."],
+["Ishita Roy",4,"Deluxe Room","Nov 2026","Sab kuch achha tha. Bas pool ka time thoda aur hota to perfect."],
+["Vikram Singh",4,"Standard Room","Oct 2026","Location badiya, room chhota par saaf. Reception staff helpful tha."],
+["Ananya Joshi",4,"Executive Suite","Aug 2026","Lounge access ka fayda mila. Weekend par parking thodi tight thi."],
+["Mohit Arora",3,"Standard Room","Oct 2026","Room theek tha par AC ki awaaz thodi zyada thi. Staff ne badalne ki koshish ki."],
+["Riya Gupta",3,"Deluxe Room","Sep 2026","Room achha tha, par check-in mein 40 minute lag gaye. Breakfast average laga."],
+["Dev Patel",3,"Standard Room","Aug 2026","Paise ke hisaab se theek. Bathroom aur saaf ho sakta tha, baaki sab thik."],
+["Farhan Ali",3,"Executive Suite","Aug 2026","Suite bada tha, lekin shaam ko Wi-Fi slow ho jata tha. Staff ka behaviour achha tha."]
+];
+var UR=ld("ng_rv",[]),rf=0,rsc=0;
+function rall(){return UR.map(function(x){return[x.n,x.s,x.r,x.d,x.t,1]}).concat(RV)}
+function stars(n){return"★".repeat(n)+"☆".repeat(5-n)}
+function reviews(){
+ var a=rall(),c=[0,0,0,0,0,0],sum=0;
+ a.forEach(function(x){c[x[1]]++;sum+=x[1]});
+ var av=sum/a.length,f=rf?a.filter(function(x){return x[1]==rf}):a;
+ $("rsum").innerHTML='<div class="rs"><div><div style="font:3rem/1 Marcellus,Georgia,serif">'+av.toFixed(1)+'</div><div class="st" aria-hidden="true">'+stars(Math.round(av))+'</div><div class="mu">'+a.length+' reviews</div></div><div>'+[5,4,3,2,1].map(function(s){return'<div class="br"><span>'+s+' ★</span><i><u style="width:'+(c[s]/a.length*100)+'%"></u></i><span>'+c[s]+'</span></div>'}).join("")+'</div></div>';
+ $("rch").innerHTML=[["All",0],["5 ★",5],["4 ★",4],["3 ★",3]].map(function(x){return'<button aria-pressed="'+(rf==x[1])+'" onclick="rf='+x[1]+';reviews()">'+x[0]+'</button>'}).join("");
+ $("rlist").innerHTML=f.map(function(x){return'<article class="rv"><div><span class="st" role="img" aria-label="'+x[1]+' out of 5">'+stars(x[1])+'</span> <b>'+esc(x[0])+'</b>'+(x[5]?' <span class="bd">You</span>':'')+'</div><div class="mu">'+esc(x[2])+' · '+esc(x[3])+'</div><p>'+esc(x[4])+'</p></article>'}).join("")||'<p class="mu">No reviews with this rating yet.</p>'
+}
+function rsel(n){rsc=n;[].forEach.call($("rst").children,function(b,i){b.className=i<n?"on":""})}
+function rpost(){
+ var t=$("rt").value.trim(),e=$("rer");
+ if(!rsc)return e.textContent="Tap the stars to rate your stay.";
+ if(t.length<5)return e.textContent="Write a few words about your stay.";
+ UR.unshift({n:$("rn").value.trim()||"Guest",s:rsc,r:$("rr").value,d:new Date().toLocaleDateString("en-IN",{month:"short",year:"numeric"}),t:t});sv("ng_rv",UR);
+ e.textContent="";$("rt").value="";rsel(0);reviews()
+}
+$("rst").innerHTML=[1,2,3,4,5].map(function(i){return'<button onclick="rsel('+i+')" aria-label="'+i+' stars">★</button>'}).join("");
+$("rr").innerHTML=R.map(function(r){return'<option>'+r.n+'</option>'}).join("");
+$("hero").innerHTML=pic("hotel")+'<div class="t"><h1>Nawab Grand</h1><p>Rooms from '+inr(2499)+' a night, in the heart of Lucknow.</p></div>';
+$("gal").innerHTML=[["pool","Rooftop pool"],["lobby","Grand lobby"],["dine","Awadhi restaurant"],["r4","Royal Suite"]].map(function(x){return'<figure>'+pic(x[0])+'<figcaption>'+x[1]+'</figcaption></figure>'}).join("");
+$("ci").value=G.ci;$("co").value=G.co;$("ci").min=fd(new Date());
+go("home");
+</script>
+</body>
+</html>
